@@ -3,9 +3,8 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "build": "npm run typecheck && npm -ws --if-present run build",
-    "typecheck:libs": "tsc --build",
-    "typecheck": "npm run typecheck:libs && npm -ws --if-present run typecheck"
+    "build": "npm run typecheck && npm -w @workspace/kinematics-sim run build",
+    "typecheck": "npm -w @workspace/kinematics-sim run typecheck"
   },
   "private": true,
   "devDependencies": {
@@ -13,9 +12,6 @@
     "prettier": "^3.8.1"
   },
   "workspaces": [
-    "artifacts/*",
-    "lib/*",
-    "lib/integrations/*",
-    "scripts"
+    "artifacts/kinematics-sim"
   ]
 }
